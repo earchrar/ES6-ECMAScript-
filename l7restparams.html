@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rest Parameter / Rest Operators</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Rest Parameter (...) 
+        // Note: can't set first and between 
+
+        function city(val){
+            return val;
+        }
+
+        console.log(city());// undefined
+        console.log(city("Yangon"));// Yangon
+        console.log(city("Yangon","Mandalay","Bago"));// Yangon
+
+        function country(...vals){
+            return vals;
+        }
+
+        console.log(country());// []
+        console.log(country("Yangon"));// ['Yangon']
+        console.log(country("Yangon","Mandalay","Bago"));// (3) ['Yangon', 'Mandalay', 'Bago']
+
+        function place(location,...vals){
+            // return location;
+            return vals;
+        }
+
+        console.log(place());// undefined []
+        console.log(place("Chaungtar"));// Chaungtar []
+        console.log(place("Chaungtar","Ngwepali","Ngwesaung"));// Chaungtar (2) ['Ngwepali', 'Ngwesaung']
+
+        function getinfo(first,last,...cities){
+            console.log("This is first name = ",first);// This is first name =  undefined
+            console.log("This is last name = ",last);// This is last name =  undefined
+            console.log("This is cities name = ",cities.join(","));// This is cities name =  []
+        }
+
+        getinfo();// This is first name =  undefined This is last name =  undefined This is cities name =  []
+        getinfo("aung","kyaw","yangon");// This is first name =  aung , This is last name =  kyaw , This is cities name =  ['yangon'] 
+        getinfo("su","yee","yangon","myanmar","asia")// undefined , This is first name =  su , This is last name =  yee , This is cities name =  yangon,myanmar,asia
+
+        function sumresult(...nums){
+            
+            let total = 0;
+
+            for(const num of nums){
+                total += num;
+            }
+
+            return total;
+
+        }
+
+        console.log(sumresult(10,20,30,40,50));// 150
+
+        function totalresult(...nums){
+            const total = nums.reduce((total,curr)=>total += curr,10);   
+            
+            return total;
+        }
+
+        console.log(totalresult(10,20,30,40,50));// 160
+
+    </script>
+    
+</body>
+</html>

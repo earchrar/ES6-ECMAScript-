@@ -1,0 +1,207 @@
+=> ES6 Tools ( BABEL )
+
+1. Transpiler ( Translator + Compiler )
+Modern js -> BABEL -> ES5
+
+2. Bundler ( WEBPACK : conbinging all js files or css or html files to single file , it's can removed , comments )
+.css .css .css .css .css -> WEBPACK -> .css 
+.js .js .js .js .js  -> WEBPACK -> .js 
+
+--------------------------------------------------------------------------
+
+=> BABEL
+
+https://babeljs.io/
+
+https://babeljs.io/ > docs > Usage Guide > Overview > npm 
+
+node -v // v22.19.0
+npm -v // 10.9.3
+
+npm init (or) npm init -y (--yes) 
+
+npm install --save-dev @babel/core @babel/cli @babel/preset-env 
+    ( @babel/core mean all the logic of transplie ) 
+    ( @babel/cli mean babel command line interface )
+    ( @babel/preset-env mean every new features in es6 such as let,const,arrowfun,weakmap )
+
+create src folder
+create dist folder
+create src/index.js
+create output folder
+
+"scripts": {
+    "build":"babel index.js -o output/index.js",
+    "watch":"babel index.js -o output/index.js --watch"
+},
+
+"babel":{
+    "presets":["@babel/preset-env"]
+}
+
+npm run build 
+npm run watch 
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+=> Babel Loader 
+
+https://www.npmjs.com/package/babel-loader
+
+npm i babel-loader
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+=> Webpack ( ver: 5 )
+
+    (i). Install ( Webpack 5 )
+        https://webpack.js.org/ > Documentation > Guides > Getting Started ( Basic Setup ) > npm install webpack webpack-cli --save-dev
+        https://webpack.js.org/ > Documentation > Guides > Development > Using webpack-dev-server > npm install --save-dev webpack-dev-server
+
+        npm install --save-dev webpack webpack-cli webpack-dev-server
+
+    Webpack latest version (Webpack v5)
+    
+        (ii). create webpack.config.js
+
+            https://webpack.js.org/ > Documentation > Guides > TypeScript > webpack.config.js 
+
+            const path = require("path");
+
+            module.exports = {
+                mode: "development", // development or production
+
+                entry: "./src/index.js", // main js file
+
+                output: {
+                    filename: "bundle.js",
+                    path: path.resolve(__dirname, "dist"),
+                    clean: true
+                },
+
+                module: {
+                    rules: [
+                    {
+                        test: /\.css$/,
+                        use: ["style-loader", "css-loader"]
+                    },
+                    {
+                        test: /\.js$/,
+                        exclude: /node_modules/,
+                        use: {
+                        loader: "babel-loader"
+                        }
+                    }
+                    ]
+                },
+            };
+
+        (iii). add devServer config to webpack.config.js
+
+            https://webpack.js.org/ > Documentation > Configuration > 
+
+            devServer: {
+                static: {
+                    directory: path.join(__dirname, "public"),// change to public
+                },
+                compress: true,
+                port: 9000,
+            },
+
+    Webpack Modern version (Webpack v5+)
+
+        (ii). create webpack.config.js
+
+            https://webpack.js.org/ > Documentation > Guides > TypeScript > webpack.config.js 
+
+            import path from "path";
+            import { fileURLToPath } from "url";
+
+            const __filename = fileURLToPath(import.meta.url);
+            const __dirname = path.dirname(__filename);
+
+            export default {
+                mode: "development",
+
+                entry: "./src/index.js",
+
+                output: {
+                    filename: "bundle.js",
+                    path: path.resolve(__dirname, "dist"),
+                    clean: true
+                },
+
+                module: {
+                    rules: [
+                        {
+                            test: /\.css$/i,
+                            use: ["style-loader", "css-loader"]
+                        },
+                        {
+                            test: /\.js$/,
+                            exclude: /node_modules/,
+                            use: "babel-loader"
+                        }
+                    ]
+                },
+            };
+    
+        (iii). add devServer config to webpack.config.js
+
+            https://webpack.js.org/ > Documentation > Configuration > 
+
+            devServer: {
+                static: {
+                    directory: path.join(__dirname, "public"),// change to public
+                },
+                compress: true,
+                port: 9000,
+            },
+
+    (iv). config package.json 
+        "webpack":"webpack",
+        "dev":"webpack server"
+
+    (v).create public folder 
+    (vi). create file public > index.html 
+    (vii). <script src="./bundle.js"></script>
+
+    => build 
+
+    npm run webpack 
+
+    npm run dev 
+    npm run watch 
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+=> CSS ( css loader )
+
+https://www.npmjs.com/package/style-loader
+https://www.npmjs.com/package/css-loader
+
+    => Install 
+        npm install --save-dev style-loader
+        npm install --save-dev css-loader
+
+    or 
+
+    npm install --save-dev style-loader css-loader
+
+    module.exports = {
+        module: {
+            rules: [
+            {
+                test: /\.css$/i,
+                use: ["style-loader", "css-loader"],
+            },
+            ],
+        },
+    };
+
+    import "./style.css";
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+

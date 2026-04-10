@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revocable Proxy object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => syntax 
+
+        // const {proxy,revoke} = Proxy.revocable(target,handler);
+
+        // exe 1 
+
+        let laptop = {
+            brand:"Dell",
+            model:"xeon"
+        };
+
+        let laptopProxy = new Proxy(laptop,{
+
+            get(target,property){
+                if(property in target){
+                    return target[property].toUpperCase();
+                }else{
+                    return "access defined";
+                }
+            }
+
+        });
+
+        console.log(laptopProxy);// Proxy(Object) {brand: 'Dell', model: 'xeon'}
+
+        console.log(laptopProxy.brand);// DELL
+        console.log(laptopProxy.model);// XEON
+        console.log(laptopProxy.price);// access defined
+
+        // exe 2 (one-time keyvalue fetch) 
+
+        let desktop = {
+            brand:"Dell",
+            model:"xeon"
+        };
+
+        let desktopProxy = Proxy.revocable(desktop,{
+
+            get(target,property){
+                if(property in target){
+                    return target[property].toUpperCase();
+                }else{
+                    return "access defined";
+                }
+            }
+
+        });
+
+        console.log(desktopProxy);// {proxy: Proxy(Object), revoke: ƒ}
+
+        const desktopProxyObj = desktopProxy.proxy;
+
+        console.log(desktopProxyObj.brand);// DELL
+        console.log(desktopProxyObj.model);// XEON
+        console.log(desktopProxyObj.price);// access defined
+
+        desktopProxy.revoke();
+
+        // console.log(desktopProxyObj.brand);// Uncaught TypeError: Cannot perform 'get' on a proxy that has been revoked
+        // console.log(desktopProxyObj.model);// Uncaught TypeError: Cannot perform 'get' on a proxy that has been revoked
+        // console.log(desktopProxyObj.price);// Uncaught TypeError: Cannot perform 'get' on a proxy that has been revoked
+
+        // exe 3 (one-time function call)
+
+        function greeting(){
+            console.log("Hello Yangon");
+        }
+
+        const {proxy,revoke} = Proxy.revocable(greeting,{
+
+            apply(target,thisArg,argumentlist){
+
+                revoke();// Revoke after first call
+
+                return target(...argumentlist);
+
+            }
+
+        });
+
+        // console.log(greetingProxy);// {proxy: Proxy(Function), revoke: ƒ}
+        console.log(proxy);// Proxy(Function) {length: 0, name: 'greeting', prototype: {…}, arguments: null, caller: null}
+
+        proxy();// Hello Yangon
+        proxy();// // Uncaught TypeError: Cannot perform 'apply' on a proxy that has been revoked
+
+        // greetingProxy.proxy();// Hello Yangon
+        // greetingProxy.proxy();// Uncaught TypeError: Cannot perform 'apply' on a proxy that has been revoked
+        
+    </script>
+    
+</body>
+</html>

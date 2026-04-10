@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Exercise</title>
+    </head>
+    <body>
+
+
+        <script type="text/javascript">
+
+            var x = 300;
+                x = 200;
+            var x = 300;
+            console.log(x);// 300
+
+            let y = 100;
+                y = 200;
+            // let y = 300;
+            console.log(y);// Identifier 'y' has already been declared
+
+            const p = 100;
+                //   p = 200;// Assignment to constant variable
+            // const p = 300;// Identifier 'p' has already been declared
+            console.log(p);// 100
+
+            if(true){
+
+                // Global &  Function Scope 
+                var num1 = 100;
+
+                // Block Scope
+                let num2 = 200;
+                const num3 = 300;
+            }
+
+            console.log(num1);// 100
+            // console.log(num2);// num2 is not defined
+            // console.log(num3);// num3 is not defined
+
+            function printone(){
+
+                for(var x = 0; x < 5;x++){
+                    console.log(x);
+                }
+
+                console.log("x value is = ",x);// x value is =  5
+
+            }
+
+            printone();// 0 1 2 3 4 
+
+            function printtwo(){
+
+                for(let q = 0; q < 5;q++){
+                    console.log(q);
+                }
+
+                // console.log("x value is = ",q);// q is not defined
+
+            }
+
+            printtwo();// 0 1 2 3 4 
+
+            // function printthree(){
+
+            //     for(const b = 0; b < 5;b++){
+            //         console.log(b);
+            //     }
+
+            //     console.log("x value is = ",b);// 
+
+            // }
+
+            // printthree();// 0 Assignment to constant variable.
+
+            const arrcolors = ["red","green","blue"];
+            console.log(arrcolors);
+            arrcolors.push("black","white","grey");
+            console.log(arrcolors);// ['red', 'green', 'blue', 'black', 'white', 'grey']
+
+            const person = {
+                name:"Aung Aung",
+                bio:function(){
+                    console.log("this is bio");
+                },
+                contact(){
+                    console.log("this is contact");
+                }
+            }
+
+            console.log(person);
+            console.log(person.name);// Dot Notation for Object Properties Aung Aung 
+            console.log(person["name"]);// Bracket Notation for Object Properties
+            console.log(person.bio());// this is bio
+            console.log(person.contact());// this is contact
+
+            // console.log(person[bio()]);// error 
+            // console.log(person[bio]());// error 
+            console.log(person["bio"]());// this is bio
+
+            const othername = "fullname";
+            // console.log(othername);// fullname
+
+            person[othername] = "Khin Su Su Hlaing";
+            console.log(person);
+            console.log(person["fullname"]);// Khin Su Su Hlaing
+
+
+
+        </script>
+        
+
+    </body>
+</html>

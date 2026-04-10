@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Set Object 
+        // => add() / has() / Single => delete() / Multi => clear() Method
+
+        const colors = ["red","green","blue","red","blue"];
+        console.log(colors);// (5) ['red', 'green', 'blue', 'red', 'blue']
+        console.log(colors.length);// 5 
+
+        // Removing Duplicates From an array
+        const colorsset = new Set(colors);
+        console.log(colorsset);// Set(3) {'red', 'green', 'blue'}
+        console.log(colorsset.size);// 3
+
+        console.log(typeof colors,typeof colorsset);// object object
+
+        // => Set() to Array , Converting Set to Array 
+
+        const colorarrs = Array.from(colorsset);
+        console.log(colorarrs);// (3) ['red', 'green', 'blue']
+
+        const colourarrs = [...colorsset];
+        console.log(colourarrs);// (3) ['red', 'green', 'blue']
+
+        const names = new Set();
+        names.add("aung aung");
+        names.add("kyaw kyaw");
+        names.add("yu yu").add("nu nu").add("hal hal");
+        console.log(names);// Set(5) {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hal hal'}
+        console.log(names.size);// 5
+        console.log(names[0]);// undefined
+
+        names.forEach(name=>{
+            console.log(name);
+        });
+
+        let students = new Set();
+        students.add("hla hla").add("nu nu").add("yoon yoon");
+        students.add("aung aung").add("kyaw kyaw").add("zaw zaw");
+        console.log(students);// Set(6) {'hla hla', 'nu nu', 'yoon yoon', 'aung aung', 'kyaw kyaw', …}
+        console.log(students.size);// 6
+
+        console.log(students.has("nu nu"));// true 
+        console.log(students.has("Nu Nu"));// false
+
+        students.delete("nu nu");// 
+
+        console.log(students);// Set(5) {'hla hla', 'yoon yoon', 'aung aung', 'kyaw kyaw', 'zaw zaw'}
+        console.log(students.size);// 5
+
+        students.clear();
+
+        console.log(students);// Set(0) {size: 0}
+        console.log(students.size);// 0
+
+
+
+    </script>
+    
+</body>
+</html>

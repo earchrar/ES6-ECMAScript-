@@ -1,0 +1,57 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>immutability in Object</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Immutability in Object
+
+            // Method 1 
+                const employee = {name:"Hsu Myat",age:20};
+                const newemployee = Object.assign({},employee,{name:"Aye Aye"});
+
+                console.log(employee);// {name: 'Hsu Myat', age: 20}
+                console.log(newemployee);// {name: 'Aye Aye', age: 20}
+
+            // Method 2 
+                const staffs = {name:"Aung Htet",age:30};
+                const newstaffs = {...staffs,name:"Htet Aung"};
+
+                console.log(staffs);// {name: 'Aung Htet', age: 30}
+                console.log(newstaffs);// {name: 'Htet Aung', age: 30}
+
+            
+            const student = {
+                name:"Thuzar",
+                age:18,
+                contact:{
+                    city:"Yangon",
+                    country:"Myanmar"
+                }
+            };
+
+            // const newstudent = {
+            //     ...student,
+            //     name:"Muyar"
+            // };
+
+            // newstudent.contact.city = "Bago"; // if we use this way ! city will changed both object
+
+            const newstudent = {
+                ...student,
+                contact:{
+                    ...student.contact,city:"Mandalay"
+                }
+            }
+
+            console.log(student);
+            console.log(newstudent);
+
+        </script>
+
+    </body>
+</html>

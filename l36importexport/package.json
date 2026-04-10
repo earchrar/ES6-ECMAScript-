@@ -1,0 +1,13 @@
+{
+  "type":"module",
+  "name": "l36importexport",
+  "version": "1.0.0",
+  "description": "",
+  "main": "filea.js",
+  "scripts": {
+    "test": "node filea"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

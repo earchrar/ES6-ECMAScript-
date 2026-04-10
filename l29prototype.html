@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Prototype 
+        // Object.getPrototypeOf(x) === x.__proto__
+
+        const obj = {};
+        console.log(obj);// Object base 
+
+        const newobj = new Object();
+        console.log(newobj);// {}
+
+        const arr = [];
+        console.log(arr);// Array base 
+
+        const newarr = new Array();
+        console.log(newarr);// []
+
+        const boys = ["kyaw kyaw","tun tun"];
+        console.log(boys);// (2) ['kyaw kyaw', 'tun tun']
+
+        const girls = new Array("su su","yu yu");
+        console.log(girls);// (2) ['su su', 'yu yu']
+
+        const students = {
+            name:"Honey",
+            age:25,
+            city:"Yangon"
+        };
+
+        console.log(students);// {name: 'Honey', age: 25, city: 'Yangon'}
+
+        const staffs = new Object();
+        staffs.name = "Thura";
+        staffs.age = 30;
+        staffs.city = "Bago";
+
+        console.log(staffs);// {name: 'Thura', age: 30, city: 'Bago'}
+
+        // Run in console 
+        // const x = {};
+        // console.log(x);
+        // const y = {};
+        // console.log(y);
+
+        // = Method 1 
+        // Object.getPrototypeOf(x);
+        // Object.getPrototypeOf(y);
+
+        // Method 2 
+        // x.__proto__;
+        // y.__proto__;
+
+        // Object.getPrototypeOf(x) === x.__proto__;// true
+
+    </script>
+    
+</body>
+</html>

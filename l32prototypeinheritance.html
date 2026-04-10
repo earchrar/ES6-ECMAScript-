@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototype Inheritance</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => Prototype Inheritance without Classes 
+        // => Object.create() 
+
+        const person = {
+            sayhi(){
+                console.log("Hello Sir!");
+            }
+        }
+
+        const student = Object.create(person);
+
+        student.saybye = function(){
+            console.log("Good bye Sir!");
+        }
+
+        student.saybye();// Good bye Sir!
+        student.sayhi();// Hello Sir!
+
+        //  Prototype Inheritance For Constructor Function
+
+        function Vehicle(){
+
+        }
+
+        Vehicle.prototype.vancar = function(){
+            return `this is van car.`;
+        }
+
+        function Bike(brand){
+            this.brand = brand;
+        }
+
+        Bike.prototype = Object.create(Vehicle.prototype);// important , step 1
+        Bike.prototype.constructor = Bike;// solve        // important , step 2
+
+        Bike.prototype.ebike = function(){
+            return "this is e-bike";
+        }
+
+        const vehicleObj = new Vehicle();
+        console.log(vehicleObj);// Vehicle {}
+        console.log(vehicleObj.vancar());// this is van car.
+
+        const bikeObj = new Bike("marin");
+        console.log(bikeObj);// Bike {brand: 'marin'}
+        console.log(bikeObj.brand);// marin
+        console.log(bikeObj.ebike());// this is e-bike
+
+        // => Parent 
+        // console.log(vehicleObj.brand);// undefined 
+        // console.log(vehicleObj.ebike());// error , Uncaught TypeError: vehicleObj.ebike is not a function
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,42 @@
+=> ES6 Tools ( BABEL )
+1. Transpiler ( Translator + Compiler )
+Modern js -> BABEL -> ES5
+
+2. Bundler ( WEBPACK : conbinging all js files or css or html files to single file , it's can removed , comments )
+.css .css .css .css .css -> WEBPACK -> .css 
+.js .js .js .js .js  -> WEBPACK -> .js 
+
+--------------------------------------------------------------------------
+
+=> BABEL
+
+https://babeljs.io/
+
+https://babeljs.io/ > docs > Usage Guide > Overview > npm 
+
+node -v // v22.19.0
+npm -v // 10.9.3
+
+npm init (or) npm init -y (--yes) 
+
+npm install --save-dev @babel/core @babel/cli @babel/preset-env 
+    ( @babel/core mean all the logic of transplie ) 
+    ( @babel/cli mean babel command line interface )
+    ( @babel/preset-env mean every new features in es6 such as let,const,arrowfun,weakmap )
+
+create index.js
+create output folder
+
+"scripts": {
+    "build":"babel index.js -o output/index.js",
+    "watch":"babel index.js -o output/index.js --watch"
+},
+
+"babel":{
+    "presets":["@babel/preset-env"]
+}
+
+npm run build 
+npm run watch 
+
+--------------------------------------------------------------------------

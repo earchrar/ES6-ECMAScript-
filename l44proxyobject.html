@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => Syntax 
+        // const proxy =  new Proxy(obj,handler) 
+
+        // exercise 1 (get)
+
+        const users = {
+            name:"Nu Nu",
+            age: 20
+        };
+
+        const proxyUser = new Proxy(users,{
+
+            // trap method 
+            get(target,property){
+                console.log(`Seraching key name is = ${property}`);
+                return property in target ? target[property] : "Not Found";
+            }
+
+        });
+
+        console.log(users.name);// Nu Nu
+        console.log(users.age);// 20
+        console.log(users.city);// undefined
+
+        console.log(proxyUser.name);// Seraching key name is = name , Nu Nu 
+        console.log(proxyUser.age);// Seraching key name is = age , 20 
+        console.log(proxyUser.city);// Seraching key name is = city , Not Found
+
+        // exercise 2 (get set) 
+
+        const customer = {
+            name:"Hsu Myat Noe",
+            age: 20
+        };
+
+        const customerHandler = {
+
+            get(target,property){
+                console.log(`Seraching key name is = ${property}`);
+                return property in target ? target[property] : "Not Found";
+            },
+
+            set(target,property,value){
+                console.log(`Setting key name is = ${property}`);
+                target[property] = value;
+                return true;
+            }
+
+        }
+
+        const proxyCustomer = new Proxy(customer,customerHandler);
+
+        console.log(proxyCustomer);// Proxy(Object) {name: 'Hsu Myat Noe', age: 20}
+
+        console.log(proxyCustomer.name);// Seraching key name is = name , Hsu Myat Noe 
+        console.log(proxyCustomer.age);// Seraching key name is = age , 20 
+
+        proxyCustomer.name = "Yoon Myat Noe";// Setting key name is = name
+        console.log(proxyCustomer.name);// Setting key name is = name , Yoon Myat Noe 
+
+        proxyCustomer.age = 30;// Setting key age is = age
+        console.log(proxyCustomer.age);// Seraching key name is = age , 30 
+
+        // exercise 3 
+
+        const staffs = {
+            name:"Kyaw Kyaw",
+            age: 25
+        };
+
+        const staffHandler = {
+            set(target,property,value){
+                if(property === "age" && typeof value !== "number"){
+                    throw new TypeError("Age must be a number");
+                }else{
+                    target[property] = value;
+                    return true;
+                }
+            }
+        }
+
+        const proxyStaff = new Proxy(staffs,staffHandler);
+        
+        console.log(proxyStaff.name);// Kyaw Kyaw 
+        console.log(proxyStaff.age);// 25
+
+        // proxyStaff.age = "hello";
+        console.log(proxyStaff.age);// Uncaught TypeError: Age must be a number
+
+        proxyStaff.age = 35;
+        console.log(proxyStaff.age);// 35
+
+        // exercise 3 ( Object.create() ) 
+
+        let vehicle = {
+            brand:"Toyota",
+            modal:"land cruiser",
+            engine:"pentro"
+        };
+
+        let proxyVehicle = new Proxy(vehicle,{
+            get(target,property){
+                if(property === "brand" || property === "modal"){
+                    return target[property].toUpperCase();
+                }else if(property in target){
+                    return target[property];
+                }else{
+                    return "Access Denied";
+                }
+            }
+        });
+
+        let proxyObj = proxyVehicle;
+
+        console.log(proxyObj);// proxy object, no own properties , Proxy(Object) {brand: 'Toyota', modal: 'land cruiser', engine: 'pentro'}
+        
+        console.log(proxyObj.brand);// TOYOTA
+        console.log(proxyObj.modal);// LAND CRUISER
+        console.log(proxyObj.engine);// pentro
+
+        proxyObj.color = "black";
+        console.log(proxyObj);// Proxy(Object) , no own properties , {brand: 'Toyota', modal: 'land cruiser', engine: 'pentro', color: 'black'}
+        console.log(proxyObj.color);// black
+
+        let newObj = Object.create(proxyVehicle);
+        console.log(newObj);// {} , class object , has own property
+        
+        console.log(newObj.brand);// TOYOTA
+        console.log(newObj.modal);// LAND CRUISER
+        console.log(newObj.engine);// pentro
+
+        newObj.color = "red";
+        console.log(newObj.color);// red
+        console.log(newObj);// {color: 'red'}
+
+        console.log(proxyObj === proxyVehicle);// true
+        console.log(proxyObj === newObj);// false 
+
+        // => Protected (private) property with Get trap 
+
+        let mobile = {
+            brand:"samsung",
+            modal:"galaxy y",
+            network:"4g",
+            _id:10001
+        };
+
+        let proxyMobile = new Proxy(mobile,{
+            get(target,property){
+                if(property[0] === "_"){
+                    return "Access Denied";
+                }else{
+                    let value = target[property];
+
+                    return typeof value === "string" ? value.toLocaleUpperCase() : value;
+                }
+            }
+        });
+
+        console.log(proxyMobile.brand);// SAMSUNG
+        console.log(proxyMobile.modal);// SAMSUNG
+        console.log(proxyMobile.network);// 4G
+        console.log(proxyMobile._id);// Access Denied
+
+        // => Protected (private) property with set , has trap 
+
+        const phone = {
+            brand:"oppo",
+            model:"note 11",
+            network:"5g",
+            _id:20011
+        };
+
+        const proxyPhone = new Proxy(phone,{
+
+            get(target,property){
+                if(property[0] === "_"){
+                    throw new Error("access deined");
+                }else{
+                    return typeof target[property] === "string" ? target[property].toUpperCase() : target[property];
+                }
+            },
+
+            set(target,property,value){
+                if(property[0] === "_"){
+                    throw new Error("Can't be set value for this property");
+                }else{
+                    return target[property] = value;
+                }
+            },
+
+            has(target,property){
+                if(property[0] === "_"){
+                    return false;
+                }else{
+                    // return true;
+                    return Reflect.has(target,property);
+                }
+            }
+
+        });
+
+        let newObj2 = Object.create(proxyPhone);
+        console.log(newObj2);// {}
+
+        console.log(newObj2.brand);// OPPO
+        console.log(newObj2.model);// NOTE 11
+        console.log(newObj2.network);// 5G
+        // console.log(newObj2._id);// Uncaught Error: access deined
+
+        newObj2.brand = "iPhone";
+        newObj2.model = "16 pro max";
+        newObj2.network = "6g";
+        // newObj2._id = "20111";// Can't be set value for this property
+
+        console.log(newObj2.brand);// IPHONE
+        console.log(newObj2.model);// 16 PRO MAX
+        console.log(newObj2.network);// 6G
+        // console.log(newObj2._id);// Uncaught Error: access deined
+
+        console.log(Reflect.has(newObj2,"network"));// true
+        console.log(Reflect.has(newObj2,"_id"));// before true , after false
+        
+        console.log("network" in newObj2);// true
+        console.log("_id" in newObj2);// before true , after false
+
+        // exercise 3 
+
+        let handphone = {
+            brand:"vivo",
+            model:"note 11",
+            network:"5g",
+            _id:20011
+        };
+
+        let proxyHandphone = new Proxy(handphone,{
+
+            get(target,property){
+                if(property.startsWith("_")){
+                    throw new Error(`Cannot access protected property \"${property}\"`);
+                }
+
+                return target[property];
+            },
+
+            set(target,property,value){
+                if(property.startsWith("_")){
+                    throw new Error(`Cannot set access protected property \"${property}\"`);
+                }
+
+                target[property] = typeof value === "string" ? value.toUpperCase() : value;
+                return true;
+            }
+
+        });
+
+        let newObj3 = Object.create(proxyHandphone);
+
+        console.log(newObj3);// {} , has own properties 
+
+        console.log(Object.getPrototypeOf(newObj3));// Proxy(Object) {brand: 'vivo', model: 'note 11', network: '5g', _id: 20011}
+
+        console.log(newObj3.brand);// vivo
+
+        newObj3.brand = "samsung";
+        console.log(newObj3.brand);// SAMSUNG
+
+        // newObj3._id = "20001";// Uncaught Error: Cannot set access protected property "_id"
+        // console.log(newObj3._id);// Uncaught Error: Cannot access protected property "_id"
+
+        newObj3.madeby = "china";
+        console.log(newObj3.madeby);// CHINA
+
+        // => apply trap method 
+
+        // syntax 
+
+        // const proxy = new Proxy(functiontarget,{
+
+        //     apply(target,thisArg,argumentlist){
+        //         return target(...args);
+        //     }
+
+        // });
+
+        // eg 
+
+        let infoobj = {
+            fullname: "su su",
+            age:20,
+            city:"yangon"
+        };
+
+        function infofun(val1,val2,val3){
+            console.log(this);// {fullname: 'su su', age: 20, city: 'yangon'}
+            console.log(val1,val2,val3);// 10 20 30
+        }
+
+        infofun.apply(infoobj,[10,20,30]);
+
+        // exe 1 
+
+        function sumfun(x,y){
+            return x+y;
+        }
+
+        let proxySumfun = new Proxy(sumfun,{
+
+            apply(target,thisArg,argumentlist){
+                // console.log(target);// sumfun
+                // console.log(thisArg);// undefined
+                // console.log(argumentlist);// (2) [10, 11]
+
+                console.log(`Arguments are = ${argumentlist}`);
+                return target(...argumentlist);
+            }
+
+        });
+
+        proxySumfun(10,20);// Arguments are = 10,20
+
+        // exe 2 (Argument Validation) 
+
+        function multiplyfun(x,y){
+            return x * y;
+        }
+
+        let multiplyfunProxy = new Proxy(multiplyfun,{
+
+            apply(target,thisAgr,argumentlist){
+
+                if(argumentlist.some(argument=> typeof argument !== "number")){// some return boolean
+                    throw new TypeError("Arguments must be numbers");
+                }
+
+                return target(...argumentlist);
+
+            }
+
+        });
+
+        console.log(multiplyfunProxy(2,3));// 6
+        // multiplyfunProxy(2,"3");// Uncaught TypeError: Arguments must be numbers
+        // multiplyfunProxy(2,true);// Uncaught TypeError: Arguments must be numbers at Object.apply 
+
+        // exe 3 (Argument Validation) 
+
+        function dividefun(x,y){
+            return x/y;
+        }
+
+        const handler = {
+
+            apply(target,thisArg,argumentlist){
+
+                if(argumentlist[1] === 0){
+                    throw new Error("Cannot divide by zero!");
+                }
+
+                return target(...argumentlist);
+
+            }
+
+        };
+
+        const dividefunProxy = new Proxy(dividefun,handler);
+
+        console.log(dividefunProxy(10,2));// 5
+        // console.log(dividefunProxy(10,0));// Uncaught Error: Cannot divide by zero!
+
+        // => Constructor Trap 
+        // syntax 
+
+        // const ProxyClass = new Proxy(TargetClass,{
+        //     construct(target,argumentList){
+        //         return new target(...argumentList);
+        //     }
+        // });
+
+        // exe 1 
+
+        function People(name){
+            this.name = name;
+        }
+
+        const peopleProxy = new Proxy(People,{
+
+            construct(target,argumentList){
+                console.log(argumentList);// ['Ni Ni']
+                return new target(...argumentList);// Ni Ni
+            }
+
+        });
+
+        const peopleObj = new peopleProxy("Ni Ni");
+        console.log(peopleObj.name);// Ni Ni
+
+        // exe 2 
+
+        class Staff{
+            construct(name,age){
+                this.name = name;
+                this.age = age;
+            }
+        }
+
+        const staffProxy = new Proxy(Staff,{
+
+            construct(target,argumentList){
+                console.log(argumentList);// 
+
+                const [name,age] = argumentList;
+
+                if(typeof name !== "string" || name.length < 2){
+                    throw new Error("Name must be a string with at least 2 characters");
+                }
+
+                if(typeof age !== "number" || age < 0){
+                    throw new Error("Age must be a positive number");
+                }
+
+                return new target(...argumentList);
+            }
+
+        });
+
+        new staffProxy("Ya Mone",20);
+        // new staffProxy("Y",25);// Error Name must be a string with at least 2 characters
+        // new staffProxy("Mi Lar",-5);// Error Age must be a positive number
+        // new staffProxy(20,25);// Error Name must be a string with at least 2 characters
+
+        
+    </script>
+    
+</body>
+</html>

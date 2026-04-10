@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoisting (do and don't)</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        myfunone();// My Fun One
+
+        // Function Declaration 
+
+        function myfunone(){
+            console.log("My Fun One");
+        }
+
+        myfunone();// My Fun One
+
+        // myfuntwo();// error Uncaught ReferenceError: Cannot access 'myfuntwo' before initialization
+
+        // Function Expression 
+
+        const myfuntwo = function(){
+            console.log("My Fun Two");
+        }
+
+        myfuntwo();// My Fun Two
+
+        // const seasononeObj = new Seasonone();
+        // console.log(seasononeObj);// error , Uncaught ReferenceError: Cannot access 'Seasonone' before initialization
+
+        // => Class Declaration 
+
+        class Seasonone{
+
+            constructor(){
+                this.info = "This is season one";
+            }
+
+        }
+
+        const seasononeObj = new Seasonone();
+        console.log(seasononeObj);// Seasonone {info: 'This is season one'}
+
+        // const seasontwoObj = new Seasontwo();
+        // console.log(seasontwoObj);// error , Uncaught ReferenceError: Cannot access 'Seasontwo' before initialization
+
+        // => Class Expression 
+
+        const Seasontwo = class{
+
+            constructor(){
+                this.info = "This is season two";
+            }
+
+        }
+
+        const seasontwoObj = new Seasontwo();
+        console.log(seasontwoObj);// Seasontwo {info: 'This is season two'}
+
+
+
+    </script>
+    
+</body>
+</html>

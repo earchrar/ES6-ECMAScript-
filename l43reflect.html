@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflect API</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Reflect 
+            // => Reflect.get() , Reflect.set() 
+            // => Reflect.has() , Reflect.Ownkeys()
+            // => Reflect.construct(classObj,[parameter])
+            // => Reflect.defineProperty() , value, writable , enumerable , configurable 
+            // => Reflect.getPrototypeOf() , prototype
+            // => Reflect.getOwnPropertyDescriptor(targetobj,property) 
+            // => Reflect.deleteProperty() 
+            // => Reflect.preventExtensions() / Reflect.isExtensible() 
+            // => Reflect. setPrototypeOf()
+            
+
+        // => Reflect.get() , Reflect.set() 
+
+            const users = {
+                name:"Hsu Hsu",
+                age:20,
+                city:"Yangon"
+            };
+
+            console.warn(Reflect.ownKeys(users)); // (3) ['name', 'age', 'city']
+
+            console.log(users.name);// Hsu Hsu
+            console.log(Reflect.get(users,"name"));// Hsu Hsu
+
+            Reflect.set(users,"age",30);
+            console.log(users.age);// 30
+
+        // => Reflect.has() , Reflect.Ownkeys()
+
+                const staff = {
+                    name:"Aye Aye"
+                };
+
+                console.log("name" in staff);// true
+                console.log(Reflect.has(staff,"name"));// true
+
+        // => Reflect.construct(classobj,[parameter1])
+
+                function Employee(name){
+                    this.name = name;
+                }
+
+                const employeeObj = Reflect.construct(Employee,["Tun Tun"]);
+                console.log(employeeObj);// Employee {name: 'Tun Tun'}
+                console.log(employeeObj.name);// Tun Tun 
+
+        // => Reflect.defineProperty() 
+
+                const obj = {};
+
+                Reflect.defineProperty(obj,"age",{
+                    value: 30,
+                    writable:true,
+                    enumerable:true,
+                    configurable:true
+                }); 
+
+                console.log(obj);// {age: 30}
+                console.log(obj.age);// 30
+
+                class Person{
+                    constructor(name){
+                        this.name = name;
+                    }
+                }
+
+                let personObj1 = new Person("Su Su");
+                console.log(personObj1);// Person {name: 'Su Su'}
+
+                let personObj2 = Reflect.construct(Person,["Aung Kyaw"]);
+                console.log(personObj2);// Person {name: 'Aung Kyaw'}
+
+                console.log(Reflect.getPrototypeOf(personObj1) === Person.prototype);// true
+                console.log(Reflect.getPrototypeOf(personObj2) === Person.prototype);// true
+
+        // => Reflect.getOwnPropertyDescriptor(targetobj,property)
+
+                const owners = {
+                    name:"Hsu Hsu"
+                };
+
+                const descripter = Reflect.getOwnPropertyDescriptor(owners,"name");
+                console.log(descripter);// {value: 'Hsu Hsu', writable: true, enumerable: true, configurable: true}
+
+        // => Reflect.deleteProperty(targetobj,property) 
+
+                const useres = {
+                    name:"Tun Tun",
+                    age:25,
+                    city:"Mandalay"
+                };
+
+                delete useres.age;
+                Reflect.deleteProperty(useres,"city");
+
+                console.log(useres);// {name: 'Tun Tun'}
+
+        // => Reflect.preventExtensions(obj) / Reflect.isExtensible(obj) 
+
+                const staffs = {
+                    name:"Yu Yu",
+                    age: 20,
+                };
+
+                Reflect.preventExtensions(staff);
+
+                console.log(Reflect.isExtensible(staff));// true
+
+                staff.city = "Bago";
+
+                console.log(staffs);// {name: 'Yu Yu', age: 20}
+
+        // => Reflect.setPrototypeOf(target object , prototype object) 
+                
+                const objone = {
+                    greet(){
+                        console.log("Hello i am greet method from objone.");
+                    }
+                }
+
+                class People{
+                    constructor(name){
+                        this.name = name;
+                    }
+                }
+
+                const peopleObj = new People("Kyaw Kyaw");
+
+                console.log(peopleObj);// People {name: 'Kyaw Kyaw'}
+
+                console.log(Object.getPrototypeOf(peopleObj));
+
+                Reflect.setPrototypeOf(peopleObj,objone);
+
+                peopleObj.greet();// Hello i am greet method from objone.
+                
+    </script>
+    
+</body>
+</html>

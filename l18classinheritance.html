@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Inheritance</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Class Inheritance 
+
+        class Person{
+
+            constructor(firstname,lastname,location){
+                this.firstname = firstname;
+                this.lastname = lastname;
+                this.location = location
+            }
+
+            getfullname = title=>{
+                return `${title}.${this.firstname} ${this.lastname}`;
+            }
+
+        }
+
+        class Jobtitle extends Person{
+
+            getjob = title=>{
+                return `${title}`;
+            }
+
+        }
+
+        const personObj = new Person("Aung","Tun Tun","Yangon");
+        console.log(personObj);// Mr.Aung.Tun Tun
+        console.log(personObj.firstname,personObj.lastname);// Aung Tun Tun
+        console.log(personObj.location);// Yangon
+        console.log(personObj.getfullname("Mr"));// Mr.Aung Tun Tun
+        console.log(personObj?.getjob?.("HR"));// undefined
+
+        const jobtitleObj = new Jobtitle("Hus","Myat Chal","Mawlamyine");
+        console.log(jobtitleObj);// Jobtitle {getjob: ƒ}
+        console.log(jobtitleObj.getjob("Manager"));// Manager
+        console.log(jobtitleObj.firstname,jobtitleObj.lastname);// Hus Myat Chal
+        console.log(jobtitleObj.location);// Mawlamyine
+        console.log(jobtitleObj.getfullname("Ms"));// Ms.Hus.Myat Chal
+
+        class User{
+
+            constructor(username,email){
+                this.username = username;
+                this.email = email;
+            }
+
+            login = ()=>{
+                return "Your are logged in";
+            }
+
+            logout = ()=>{
+                return "Your are logged out";
+            }
+
+        }
+
+        class AdminUser extends User{
+            
+            deleteuser(userobj){
+                // console.log("Account Deleted");
+
+                userarrs = userarrs.filter(userarr=>userarr.username !== userobj.username);
+
+            }
+
+        }
+
+        const useroneObj = new User("hninhin","hninhnin@gmail.com");
+        const usertwoObj = new User("min min","hninhnin@gmail.com");
+        const userthreeObj = new User("susu","susu@gmail.com");
+
+        const adminuserObj = new AdminUser("kyaw kyaw","kyawkyaw@gmail.com");
+        console.log(useroneObj,usertwoObj,userthreeObj);
+
+        let userarrs = [useroneObj,usertwoObj,userthreeObj,adminuserObj];
+        console.log(userarrs);// (4) [User, User, User, AdminUser]
+
+        adminuserObj.deleteuser(useroneObj);
+        // adminuserObj.deleteuser(adminuserObj);// (2) [User, User]
+        console.log(userarrs);// (3) [User, User, AdminUser]
+
+
+
+        
+
+
+    </script>
+    
+</body>
+</html>

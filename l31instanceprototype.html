@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instance Member vs Prototype Member</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => Instance Members 
+
+        class Employee{
+
+            constructor(name,age){
+                // Instance property
+                this.name = name;
+                this.age = age;
+            }
+
+        }
+
+        const employeeObj = new Employee("Hsu Hsu",20);
+        console.log(employeeObj);// Employee {name: 'Hsu Hsu', age: 20}
+
+        console.log(employeeObj.name);// Hsu Hsu 
+
+        console.log(employeeObj.hasOwnProperty("name"));// true
+        console.log(employeeObj.hasOwnProperty("age"));// true
+
+        // Prototype Members 
+
+        class Car{
+
+            constructor(brand){
+                // Instance property
+                this.brand =brand;
+            }
+
+        }
+
+        // prototype method 
+        Car.prototype.getbrand = function(){
+            return `Car brand is = ${this.brand}`;
+        }
+
+        const carObj1 = new Car("Toyota");
+        const carObj2 = new Car("Honda");
+
+        console.log(carObj1);// Car {brand: 'Toyota'}
+
+        console.log(carObj1.getbrand());//Car brand is = Toyota
+        console.log(carObj2.getbrand());// Car brand is = Honda
+
+        console.log(carObj1.hasOwnProperty("brand"));// true
+        console.log(carObj1.hasOwnProperty("getbrand"));// false , prototype method is not instance property
+
+        // console.log(carObj1.prototype.hasOwnProperty("getbrand"));// error 
+
+        console.log(Car.prototype.hasOwnProperty("getbrand"));// true
+
+        console.log(Object.getPrototypeOf(carObj1).hasOwnProperty("getbrand"));// true
+
+        // => Instance vs Prototype 
+
+        class People{
+
+            constructor(name){
+                // Instance property
+                this.name = name;
+
+                // Instance method
+                this.sayhi = function(){
+                    console.log(`Hello . ${this.name}`);
+                }
+            }
+
+            // Prototype method 
+            saybye(){
+                console.log(`GoodBye ${this.name}`);
+            }
+
+        }
+
+        const peopleObj = new People("Yu Ya");
+        console.log(peopleObj);// People {name: 'Yu Ya', sayhi: ƒ}
+
+        console.log(peopleObj.hasOwnProperty("sayhi"));// true
+        console.log(peopleObj.hasOwnProperty("saybye"));// false 
+
+        console.log(People.prototype.hasOwnProperty("saybye"));// true
+        console.log(Object.getPrototypeOf(peopleObj).hasOwnProperty("saybye"));// true
+
+        peopleObj.sayhi();// Hello . Yu Ya
+        peopleObj.saybye();// GoodBye Yu Ya
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>use stick with constructor function</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => use stick with constructor function
+
+            // class Mobile{
+
+            //     brand = ()=>{
+            //         console.log(this);
+            //     }
+
+            // }
+
+            // const mobileObj = new Mobile();
+
+            // // Method Calls 
+            // mobileObj.brand();// Mobile{brand: ƒ}
+
+            // // Function Calls 
+            // const getmobilebrand = mobileObj.brand;
+            // getmobilebrand();// Mobile{brand: ƒ}
+
+            // function Car(){
+
+            //     this.brand = function(){
+            //         console.log(this);
+            //     }
+
+            // }
+
+            // const carObj = new Car();
+
+            // // Method Calls 
+            // carObj.brand();// Car{brand: ƒ}
+
+            // // Function Calls 
+            // const getcarbrand = carObj.brand;
+            // getcarbrand();// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+            // "use strict";
+
+            // class Phone{
+
+            //     brand = ()=>{
+            //         console.log(this);
+            //     }
+
+            // }
+
+            // const phoneObj = new Phone();
+
+            // // Method Calls 
+            // phoneObj.brand();// Phone{brand: ƒ}
+
+            // // Function Calls 
+            // const getphonebrand = phoneObj.brand;
+            // getphonebrand();// Phone{brand: ƒ}
+
+            // "use strict";
+
+            // const Vehicle = function(){
+                
+            //     this.brand = function(){
+            //         console.log(this);
+            //     }
+
+            // }
+
+            // const vehicleobj = new Vehicle();
+
+            // // Method Calls 
+            // vehicleobj.brand();// Vehicle{brand: ƒ}
+
+            // // Function Calls 
+            // const getvehiclebrand = vehicleobj.brand;
+            // getvehiclebrand();// undefined
+
+            
+    </script>
+    
+</body>
+</html>

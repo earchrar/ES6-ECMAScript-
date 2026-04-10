@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Descriptors</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // => Object.getOwnPropertyDescriptor(parameter1,parameter2) 
+
+            const obj = {
+                name:"Hla Hla"
+            };
+
+            console.log(obj);// {name: 'Hla Hla'}
+            console.log(Object.getOwnPropertyDescriptor(obj,"name"));// {value: 'Hla Hla', writable: true, enumerable: true, configurable: true}
+
+            // value               
+            // writable            = false  cannot be modified 
+            // enumerable          = true   show up loops
+            // configurable        = true   can't be deleted
+
+        // => Object.defineProperty(parameter1,parameter2,parameter3)
+
+            // => writable 
+        
+            const userobj = {};
+
+            Object.defineProperty(userobj,"age",{
+                value: 20,
+                writable: false,// can't be modified
+                enumerable: true,// loops
+                configurable: true // can't be deleted
+            });
+
+            console.log(userobj);// {age: 20}
+            console.log(userobj.age);// 20 
+
+            userobj.age = 30;
+
+            console.log(userobj);// {age: 20}
+            console.log(userobj.age);// 20
+
+            // enumerable
+
+            const staffobj = {
+                name:"Aung Aung",
+                gender:"Male"
+            };
+
+            Object.defineProperty(staffobj,"gender",{
+                enumerable: false
+            });
+
+            console.log(staffobj);// {name: 'Aung Aung', gender: 'Male'}
+            console.log(Object.keys(staffobj));// ['name']
+            console.log(staffobj.name);// Aung Aung
+            console.log(staffobj.gender);// Male  (still accessible) 
+
+            // configurable
+
+            const phoneobj = {
+                brand:"iPhone 16 Pro Max"
+            };
+
+            Object.defineProperty(phoneobj,"brand",{
+                configurable: false
+            });
+
+            delete phoneobj.brand;
+            console.log(phoneobj);// {brand: 'iPhone 16 Pro Max'}
+            console.log(phoneobj.brand);// iPhone 16 Pro Max
+
+            // Defining Multiple Properties (Object.defineProperties())
+
+            const book = {};
+
+            Object.defineProperties(book,{
+
+                title:{
+                    value:"Javascript Essentials",
+                    writable:false
+                },
+
+                price:{
+                    value:300000,
+                    writable:true
+                }
+
+            });
+
+            console.log(book);// {title: 'Javascript Essentials', price: 300000}
+
+            book.title = "Javascript ES6";
+            console.log(book);// {title: 'Javascript Essentials', price: 300000}
+            console.log(book.title);// Javascript Essentials
+
+            book.price = 500000;
+            console.log(book);// {title: 'Javascript Essentials', price: 300000}
+            console.log(book.price);// 500000
+
+    </script>
+    
+</body>
+</html>

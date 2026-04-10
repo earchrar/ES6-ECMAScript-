@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>call , apply , bind methods</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // call() , apply() , bind() 
+
+        // call() , apply() 
+
+        const person = {name:"Kyaw Kyaw"};
+
+        function greet(){
+            console.log(`My name is ${this.name}`);
+        }
+
+        greet.call(person);// My name is Kyaw Kyaw
+        greet.apply(person);// My name is Kyaw Kyaw
+
+        // call() , apply() with Arguments 
+
+        const person1 = {name:"Su Su"};
+        const person2 = {name:"Hsu Hsu"};
+
+        function introduce(val1,msg){
+            console.log(`${val1} My name is ${this.name}. ${msg}`);
+        }
+
+        introduce.call(person1,"Hello","Nice to meet you");// Hello My name is Su Su. Nice to meet you
+        introduce.call(person2,"Hi","Have a great day");// Hi My name is Hsu Hsu. Have a great day
+
+        introduce.apply(person1,["Hello","Nice to meet you"]);// Hello My name is Su Su. Nice to meet you
+        introduce.apply(person2,["Hi","Have a great day"]);//Hi My name is Hsu Hsu. Have a great day
+
+        const student = {
+            name:"Yamin",
+            age:18,
+            setage(){
+                return this.age = 20
+            }
+        };
+
+        const staff = {
+            name:"Shwe Zin",
+            age:25
+        };
+
+        console.log(student);// {name: 'Yamin', age: 18, setage: ƒ}
+        console.log(staff);// {name: 'Shwe Zin', age: 25}
+
+        student.setage.call(staff);
+        console.log(student);// {name: 'Yamin', age: 18, setage: ƒ}
+        console.log(staff);// {name: 'Shwe Zin', age: 25}
+
+        student.setage.apply(staff);
+        console.log(staff);// {name: 'Shwe Zin', age: 25}
+
+        // call() , apply() with Constructor Function 
+        // Yamone , Myint Mho 
+        
+        function Person(name,age){
+            this.name = name;
+            this.age = age;
+        };
+
+        function Student(name,age,city){
+            Person.call(this,name,age);
+            this.city = city;
+        };
+
+        function Employee(name,age,city){
+            Person.apply(this,[name,age]);
+            this.city = city;
+        };
+
+        const studentObj = new Student("Yamone",18,"Mandalay");
+        console.log(studentObj);// Student {name: 'Yamone', age: 18, city: 'Mandalay'}
+
+        const employeeObj = new Employee("Myint Mho",20,"Yangon");
+        console.log(employeeObj);// Employee {name: 'Myint Mho', age: 20, city: 'Yangon'}
+
+        // => bind() 
+        // syntax 
+        // const fun = originalfunction.bind(thisArg,arg1,arg2,...);
+
+        const member = {
+            name:"Aye Aye",
+
+            greet:function(){
+                console.log(`Hello, my name is ${this.name}`);
+            },
+
+            greeting:function(greet,punctuation){
+                console.log(`${greet} my name is ${this.name}${punctuation}`);
+            }
+        }
+
+        member.greet();// Hello, my name is Aye Aye
+
+        const user = {name:"Kyaw Kyaw"};
+
+        const funone = member.greet.bind(user);
+        funone();// Hello, my name is Kyaw Kyaw
+
+        const funtwo = member.greeting.bind(user);
+        funtwo("Hi","!");// Hi my name is Kyaw Kyaw!
+
+        function hifi(greet,msg,bye){
+            console.log(`${greet}, my name is ${this.name}.${msg}. ${bye}`);
+        }
+
+        const employee = {name:"Yoon Yoon"};
+
+        const funthree = hifi.bind(employee);
+        funthree("Hello","I am 20 years old.","Nice to meet you");// Hello, my name is Yoon Yoon.I am 20 years old.. Nice to meet you
+
+        const funfour = hifi.bind(employee,"Hi","I am 30 years old.","Bye");
+        funfour();// Hi, my name is Yoon Yoon.I am 30 years old.. Bye
+
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,1 @@
+console.log("Hello ".concat("Yangon")),document.getElementById("app").textContent="Hello ".concat("Myanmar");

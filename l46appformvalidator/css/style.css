@@ -1,0 +1,46 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;
+    margin: 0;
+}
+
+h3{
+    text-align: center;
+}
+
+input{
+    width: 100%;
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+}
+
+input:focus{
+    outline: none;
+}
+
+.btn{
+    width: 100%;
+    background-color: steelblue;
+    color: #fff;
+    border: none;
+    outline: none;
+
+    padding: 8px 0;
+}
+
+#errors{
+    color: red;
+    line-height: 25px;
+    text-align: center;
+}

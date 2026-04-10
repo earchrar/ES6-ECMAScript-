@@ -1,0 +1,35 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <title>immutability in Array</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Immutability in Array
+
+            const numarrs = [10,20,30,40];
+
+            // Adding item 
+            const getindex = numarrs.indexOf(20);
+            console.log(getindex);// 1 
+
+            const addmorenums = [...numarrs.slice(0,getindex),50,...numarrs.slice(getindex)];
+            console.log(addmorenums);// ...numarrs.slice(0,getindex),50,...numarrs.slice(getindex)
+
+            // Update items
+            const updated = numarrs.map(numarr => (numarr === 30 ? 60 : numarr));
+            console.log(updated);// (4) [10, 20, 60, 40]
+
+            // Remove items 
+            const removed = numarrs.filter(numarr => (numarr !== 40));
+            console.log(removed);// (3) [10, 20, 30]
+
+
+
+        </script>
+
+    </body>
+</html>

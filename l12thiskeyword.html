@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>this Keyword</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // this keyword (Static scope , Lexical Scope)
+
+        // => For Object 
+            // Name Less Regular Function = this Work                   NRW
+            // Name Less Arrow Function = this Not Work                 NAN
+
+            // Callback Regular Function = this Not Work                CRN
+            // Callback Arrow Function = this Work                      CAW
+
+        // ------------------------------------------------------------------------
+
+        console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // regular function , traditional function 
+        function morning(){
+            console.log("Good Morning");
+            console.log(this);
+        }
+
+        morning(); // Good Morning // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        const afternoon = function(){
+            console.log("Good Afternoon");
+            console.log(this);
+        }
+
+        afternoon();// Good Afternoon // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // => Fat Arrow Function 
+        const evening = ()=>{
+            console.log("Good Evening");
+            console.log(this);
+        }
+
+        evening();// Good Evening // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        // setTimeout(function(){
+        //     console.log("Good Night");// Good Night
+        //     console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+        // },3000);
+
+        // setTimeout(()=>{
+        //     console.log("Good Bye");// Good bye 
+        //     console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+        // },3000);
+
+        function outside(){
+
+            let outerval = "Outer Value";
+
+            function inside(){
+                console.log(outerval);
+                console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                console.log(this.outerval);// undefined
+            }
+
+            const inner = ()=>{
+                console.log(outerval);
+                console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                console.log(this.outerval);// undefined
+            }
+
+            inside();
+            inner();
+
+        }
+
+        outside();// Outer Value
+
+        // => For Object 
+
+            // Name Less Regular Function = this Work                   NRW
+            // Name Less Arrow Function = this Not Work                 NAN
+
+            // Callback Regular Function = this Not Work                CRN
+            // Callback Arrow Function = this Work                      CAW
+
+        const obj = {
+
+            name:"Kyaw Kyaw",
+            age:30,
+            city:"Yangon",
+
+            myfun1:function(){
+                console.log(this);
+            },
+
+            myfun2:()=>{
+                console.log(this);
+            }
+
+        }
+
+        obj.myfun1();// {name: 'Kyaw Kyaw', age: 30, city: 'Yangon', myfun1: ƒ, myfun2: ƒ}
+        obj.myfun2();// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+        const obj3 = {
+
+            // Property
+            name: "Tun Tun", 
+            city: "Mawlamyine",
+            job: "Enginner",
+            salary: 500000,
+
+            // Note: NRW > CRN = this not working
+            // Method 
+            getname:function(){
+
+                const funone = function(){
+                    console.log(name);// undefined
+                    console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    console.log(this.name);// empty
+                }
+
+                funone();
+
+            },
+
+            // Note: NRW > CAW = this working
+            // Method 
+            getcity:function(){
+
+                const funtwo = ()=>{
+                    console.log(this);// {name: 'Tun Tun', city: 'Mawlamyine', job: 'Enginner', salary: 500000, getname: ƒ, …}
+                    // console.log(city);// Uncaught ReferenceError: city is not defined
+                    console.log(this.city);// Mawlamyine
+                }
+
+                funtwo();
+
+            },
+
+            // Note: NAN > CRN = this not working
+            getjob:()=>{
+                
+                const funthree = function(){
+                    console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    // console.log(job);// Uncaught ReferenceError: job is not defined
+                    console.log(this.job);// undefined
+                }
+
+                funthree();
+
+            },
+
+            // Note : NAN > CAN = this not working 
+            getsalary:()=>{
+
+                const funfour = ()=>{
+                    console.log(this);// Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+                    // console.log(salary);// Uncaught ReferenceError: job is not defined
+                    console.log(this.salary);// undefined
+                }
+                
+                funfour();
+
+            }
+
+        }
+
+        obj3.getname();
+        obj3.getcity();
+        obj3.getjob();
+        obj3.getsalary();
+
+        // => let and const are not added value to Window Global Scope 
+
+        // ( In Terminal )
+        // var name = "aung aung";
+        // name;// aung aung 
+        // window.name;// aung aung 
+        // window; ( extend window > name (yes))
+
+        // var city = "yangon";
+        // city;// yangon 
+        // window.city;// yangon 
+        // window; ( extend window > city (yes))
+
+        // let fullname = "su su";
+        // fullname;// su su 
+        // window.fullname;// undefined 
+        // window; ( extend window > fullname (no))
+
+        // let country = "myanmar";
+        // country;// su su 
+        // window.country;// undefined 
+        // window; ( extend window > country (no))
+
+        // const age = 25;
+        // age;// 25 
+        // window.age;// undefined 
+        // window; ( extend window > age (no))
+
+        const items = {
+            product:"iPhone 16",
+            price: 2000,
+
+            // NRW
+            info:function(){
+                return `${this.product} Price is base on ${this.price} USD`;
+            },
+
+            // NAN
+            discount:()=>{
+                return `Use ${this.price} USD for ${this.product} Get 20% cash back!`;
+            }
+
+        }
+
+        console.log(items);// {product: 'iPhone 16', price: 2000, info: ƒ, discount: ƒ}
+        console.log(items.info());// iPhone 16 Price is base on 2000 USD
+        console.log(items.discount());// iPhone 16 Price is base on 2000 USD
+
+        const group = {
+
+            members:["aung aung","su su"],
+            groupname:"Frontend Designer",
+
+            // NAN 
+            groupmembers:()=>{
+                console.log(`There are 2 members on this ${this.groupname} group.`);
+            },
+
+            // NRW > CAW 
+            groupinfo:function(){
+                return this.members.map((member)=>{
+                    console.log(`${member} is on ${this.groupname} group.`);
+                });
+            },
+
+            // NRW > CRN 
+            groupsay:function(){
+                return this.members.map(function(member){
+                    console.log(`${member} is key person on this ${this.groupname} group.`);
+                });
+            }
+
+        }
+
+        console.log(group);// {members: Array(2), groupname: 'Frontend Designer', groupmembers: ƒ, groupinfo: ƒ, groupsay: ƒ}
+        group.groupmembers();// There are 2 members on this undefined group.
+        group.groupinfo();// aung aung is on Frontend Designer group. , su su is on Frontend Designer group.
+        group.groupsay();// aung aung is key person on this undefined group. , su su is key person on this undefined group.
+
+        let inventory = [
+            {title:"Redbull",price:2500},
+            {title:"Sponsor",price:1500}
+        ];
+
+        function createitem(inventory){
+            return {
+                inventory,
+                itemvalue:function(){
+                    return this.inventory.reduce((total,curr)=>{
+                        total += curr.price;
+                        return total;
+                    },0);
+                }
+            }
+        }
+
+        const getresult = createitem(inventory);
+        console.log(getresult);
+        console.log(getresult.itemvalue());// 4000
+
+    </script>
+    
+</body>
+</html>

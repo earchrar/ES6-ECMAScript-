@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Method Chaining</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Method Chaining 
+
+        class Gamer{
+
+            constructor(username){
+                this.username = username;
+                this.points = 0;
+            }
+
+            login(){
+                console.log(`${this.username} just logged in`);
+                return this; // Enabled Chaining
+            }
+
+            logout = ()=>{
+                console.log(`${this.username} just logged out`);
+                return this; // Enabled Chaining
+            }
+
+            earnpoints = ()=>{
+                this.points += 10;
+                console.log(`${this.username} got ${this.points} gift points`);
+                return this; // Enabled Chaining
+            }
+
+        }
+
+        const gameObj = new Gamer("Thura");
+
+        // gameObj.login();// Thura just logged in
+        // gameObj.earnpoints();// Thura got 10 gift points
+        // gameObj.earnpoints();// Thura got 20 gift points
+        // gameObj.logout();// Thura just logged out
+
+        gameObj.login().earnpoints().earnpoints().logout();
+
+        class User{
+
+            constructor(){
+                this.infos = {};
+            }
+
+            setname(name){
+                this.infos.name = name;
+                return this;
+            }
+
+            setage(age){
+                this.infos.age = age;
+                return this;
+            }
+
+            setcity(city){
+                this.infos.city = city;
+                return this;
+            }
+
+            getinfos(){
+                return this.infos;
+            }
+
+        }
+
+        const getuserdata = new User()
+                            .setname("Tun Yati")
+                            .setage(25)
+                            .setcity("Mandalay")
+                            .getinfos();
+
+        console.log(getuserdata);// {name: 'Tun Yati', age: 25, city: 'Mandalay'}
+        
+
+    </script>
+    
+</body>
+</html>

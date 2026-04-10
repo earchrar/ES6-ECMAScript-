@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Params & Destructuring</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Params & Destructuring
+
+        const carobj = {
+            brand:"Toyota",
+            model:"Crown",
+            engine:"Petrol",
+            gearbox:"auto"
+        }
+
+        function taxi1({brand="BMW",model="x9",engine="EV",gearbox="automatic",price="$100,000"}){
+            console.log(brand,model,engine,gearbox,price);
+        }
+
+        // taxi1();// error 
+        taxi1(carobj);// Toyota Crown Petrol auto $100,000
+
+        const cararrs = ["Honda","Hondafit","Hybird","Auto"];
+
+        function taxi2([brand="BMW",model="x9",engine="EV",gearbox="automatic",price="$200,000"]){
+            console.log(brand,model,engine,gearbox,price);
+        }
+
+        // taxi2();// error
+        taxi2(cararrs);// Honda Hondafit Hybird Auto $200,000
+
+        
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weak Map</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // public properties and methods 
+
+        class Car{
+
+            // public properties 
+            constructor(brand,color){
+                this.brand = brand;
+                this.color = color;
+            }
+
+            // public methods 
+            startengine = ()=>{
+                console.log(`${this.brand} engine started.`);
+            }
+
+        }
+
+        const carObj = new Car("Toyota","Red");
+        console.log(carObj.brand);// Toyota
+        console.log(carObj.color);// Red
+        carObj.startengine();// Toyota engine started.
+
+        // private properties and methods 
+
+        class Person{
+
+            #name;
+
+            // private properties
+            constructor(name){
+                this.#name = name;
+            }
+
+            // private methods
+            #getname(){
+                return `Family Name is ${this.#name}`; 
+            }
+
+            info(){
+                return this.#getname();
+            }
+
+        }
+
+        const personObj = new Person("Mon Mon");
+        console.log(personObj.name);// undefined
+        // console.log(personObj.#name);// SyntaxError
+        // console.log(personObj.getname());// TypeError
+        // console.log(personObj.#getname());// SyntaxError
+        console.log(personObj.info());// Family Name is Mon Mon
+
+        // protected properties and methods 
+
+        class Employee{
+
+            // protected properties
+            constructor(name){
+                this._name = name;
+            }
+
+            // protected methods
+            _report(){
+                console.log(`${this._name} is reporting progress.`);
+            }
+
+            work(){
+                console.log(`${this._name} is working.`);
+            }
+
+        }
+
+        class Manage extends Employee{
+            manage(){
+                this._report();
+                console.log(`${this._name} is managing the team.`);
+            }
+        }
+
+        const manageObj = new Manage("Tun Tun");
+        // console.log(manageObj._name);// Tun Tun
+        // manageObj._report();// Tun Tun is reporting progress.
+        manageObj.manage();// Tun Tun is reporting progress. Tun Tun is managing the team.
+
+        // => WeakMap() 
+
+        // exe 1 
+
+        const _fullname = new WeakMap();
+
+        class People{
+
+            // protected properties 
+            constructor(name){
+                _fullname.set(this,name);
+            }
+
+            getname(){
+                return _fullname.get(this);
+            }
+
+        }
+
+        const peopleObj = new People("Yoon Yoon");
+        console.log(peopleObj._name);//  undefined
+        console.log(peopleObj.getname());// Yoon Yoon (method 1)
+
+        console.log(_fullname.get(peopleObj));// Yoon Yoon (method 2) direct WeakMap access (only possible inside this file/module) 
+
+        // exe 2 
+
+        const _familyname = new WeakMap();
+
+        class Worker{
+
+            // protected properties
+            constructor(name){
+                _familyname.set(this,{name});
+            }
+
+            // properties 
+            get nameinfo(){
+                return _familyname.get(this).name;
+            }
+
+        }
+
+        class Staffs extends Worker{
+
+            greet(){
+                return `Hi, I am ${this.nameinfo}`;
+            }
+
+        }
+
+        const workerObj = new Staffs("Nu Nu");
+        console.log(workerObj._familyname);// undefined 
+        // console.log(workerObj.nameinfo());// TypeError
+        console.log(workerObj.greet());// Hi, I am Nu Nu
+
+        // exe 3 
+
+        const _brandname = new WeakMap();
+        const _network = new WeakMap();
+        const _color = new WeakMap();
+
+        class Phone{
+
+            constructor(brandname,network,color){
+                _brandname.set(this,brandname);
+                _network.set(this,network);
+                _color.set(this,()=>{
+                    return `My iPhone is ${color} color.`;
+                });
+            }
+
+            getbrandname(){
+                return _brandname.get(this);
+            }
+
+            getnetwork(){
+                return _network.get(this);
+            }
+
+            getcolor(){
+                return _color.get(this)();
+            }
+
+        }
+
+        const phoneObj = new Phone("iPhone","5G","Rose Gold");
+        console.log(phoneObj._brandname);// undefined 
+        console.log(phoneObj.getbrandname());// iPhone
+        console.log(phoneObj.getnetwork());// 5G
+        console.log(phoneObj.getcolor());// Red
+
+        console.warn(_brandname.get(phoneObj));// iPhone
+        console.warn(_network.get(phoneObj));// 5G
+        console.warn(_color.get(phoneObj)());// My iPhone is Rose Gold color.
+
+
+        // exe 4 
+
+        const privateprops = new WeakMap();
+
+        class Mobile{
+
+            constructor(brandname,network,color){
+                privateprops.set(this,{
+
+                    // private properties 
+                    brand:brand,
+                    network:network,
+
+                    // private methods 
+                    color:()=>{
+                        return `My Nokie is ${color} color`;
+                    }
+                });
+            }
+
+            getbrandname(){
+                return privateprops.get(this).brand;
+            }
+
+            getnetwork(){
+                return privateprops.get(this).network;
+            }
+
+            getcolor(){
+                return privateprops.get(this).color();
+            }
+
+        }
+
+        const mobileObj = new Phone("nokia","4G","Red");
+        console.log(mobileObj._brandname);// undefined 
+        console.log(mobileObj.getbrandname());// nokia
+        console.log(mobileObj.getnetwork());// 4G
+        console.log(mobileObj.getcolor());// Red
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argument Object</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Argument Object 
+
+            // Note: arugment object can't set in arrow function 
+
+            function getname(first,last){
+                console.log(first,last);
+            }
+
+            getname("Hsu","Myat");// Hsu Myat
+
+            function getfullname(first,middle,last){
+                console.log(first,middle,last);
+
+                console.log(arguments);// Arguments(3) ['Hsu', 'Myat', 'Noe', callee: ƒ, Symbol(Symbol.iterator): ƒ]
+                console.log(typeof arguments);// object
+
+                console.log(arguments[0]);// Hsu 
+                console.log(arguments[1]);// Myat
+                console.log(arguments[2]);// Noe
+
+            }
+
+            getfullname("Hsu","Myat","Noe");// Hus Myat Noe
+
+            function getcountry(){
+                console.log(arguments);
+                console.log(arguments[0]);// Thailand
+                console.log(arguments[1]);// Srilanka
+            }
+
+            getcountry();// Arguments [callee: ƒ, Symbol(Symbol.iterator): ƒ]
+            getcountry("Thailand","Srilanka");// console.log(arguments);
+
+            // => Error , arugment object can't set in arrow function 
+            // const getcity = ()=>{
+            //     console.log(arguments);
+            // }
+
+            // getcity("Bago");// Uncaught ReferenceError: arguments is not defined
+
+            function getnumber(){
+                // console.log(arguments);// Arguments(5) [10, 20, 30, 40, 50, callee: ƒ, Symbol(Symbol.iterator): ƒ]
+
+                let result = 0;
+
+                for(const val of arguments){
+                    // console.log(val);
+
+                    result += val;
+                }
+
+                return result;
+
+            };
+
+            // getnumber(10,20,30,40,50);
+            console.log(getnumber(10,20,30,40,50));// 150
+
+            function totalresults(){
+                console.log(arguments);// Arguments(5) [10, 20, 30, 40, 50, callee: ƒ, Symbol(Symbol.iterator): ƒ]
+
+                let result = 0;
+
+                for(let x = 0; x < arguments.length; x++){
+                    result += arguments[x];
+                }
+
+                return result;
+
+            };
+
+            // console.log(totalresults(10,20,30,40,50));// 150
+            // console.log(totalresults(...[10,20,30,40,50]));// 150
+
+            const amounts = [10,20,30,40,50];
+            console.log(totalresults(...amounts));// 150
+
+            const arrs = [10,20,30,40,50];
+
+            const totalvalue = arrs.reduce((total,curr)=>(total += curr),0);
+            console.log(totalvalue);// 150
+
+            // Error 
+            // function sumresult(){
+            //     // return arguments;
+            //     const sumvalue = arguments.reduce((total,curr)=>(total += curr),0);
+            //     return sumvalue;// 150
+            // }
+
+            // console.log(sumresult(10,20,30,40,50));// Uncaught TypeError: arguments.reduce is not a function
+
+            function sumresult(){
+                // return Array.from(arguments);
+
+                const myarrs = Array.from(arguments);
+
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;// 150
+
+            }
+
+            console.log(sumresult(10,20,30,40,50));// 150
+
+            function calculate(){
+
+                myarrs = [...arguments];
+                // return myarrs;
+
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;// 150
+
+            }
+
+            console.log(calculate(10,20,30,40,50));// 150
+            console.log(calculate(...[10,20,30,40,50]));
+
+            function colorlists(){
+
+                const colors = Array.from(arguments);
+
+                return colors.map((color,index)=>{
+                    return `${++index} is ${color} color`;
+                });
+
+            }
+
+            console.log(colorlists("red","green","blue"))
+
+            
+
+
+    </script>
+    
+</body>
+</html>

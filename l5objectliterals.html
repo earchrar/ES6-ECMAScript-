@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Literals</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Object 
+            // => Object.freeze() / Object.keys() / Object.values()
+            // Object Destructuring
+            // Rename or Alias (:)
+            // Default Value 
+            // Nested Destructuring
+
+
+        const person1 = {
+            name:"Aung Aung",
+            age:20,
+            gender:"male"
+        };
+
+        console.log(person1); // {name: 'Aung Aung', age: 20, gender: 'male'}
+        console.log(person1.name);// Aung Aung 
+        console.log(person1["name"]);// Aung Aung
+
+        person1.city = "yangon";
+        console.log(person1);// {name: 'Aung Aung', age: 20, gender: 'male', city: 'yangon'}
+
+        let person2 = person1;
+        console.log(person2);// {name: 'Aung Aung', age: 20, gender: 'male', city: 'yangon'}
+
+        person2.hobby = "sport";// added 
+        person2.age = 30; // update
+        console.log(person2);// {name: 'Aung Aung', age: 30, gender: 'male', city: 'yangon', hobby: 'sport'}
+        console.log(person1);// {name: 'Aung Aung', age: 30, gender: 'male', city: 'yangon', hobby: 'sport'}
+
+        console.warn(Object.keys(person1));// (5) ['name', 'age', 'gender', 'city', 'hobby']
+        console.warn(Object.values(person1));// (5) ['Aung Aung', 30, 'male', 'yangon', 'sport']
+
+        person3 = Object.freeze(person1);
+        console.log(person3);// {name: 'Aung Aung', age: 30, gender: 'male', city: 'yangon', hobby: 'sport'}
+
+        person3.phone = "09123456789";// added 
+        person3.age = 40; // update
+        console.log(person3);
+        console.log(person1);// {name: 'Aung Aung', age: 30, gender: 'male', city: 'yangon', hobby: 'sport'}
+        console.log(person2);// {name: 'Aung Aung', age: 30, gender: 'male', city: 'yangon', hobby: 'sport'}
+        console.log(person3.name);// Aung Aung
+        console.log(person3["name"]);// Aung Aung
+
+        // => Object Destructuring 
+
+        const employees = {
+            name:"yu yu",
+            position:"Graphic Desinger",
+            salary:700000
+        };
+
+        console.log(employees.name);
+        console.log(employees.position);
+        console.log(employees.salary);
+
+        const {name,salary,position} = employees;
+        console.log(name);
+        console.log(salary);
+        console.log(position);
+
+        const employers = {
+            fullname:"Thuzar Aung",
+            company:"ABC Co.,Ltd",
+            address:"Yangon",
+            posts:{
+                officestaffs:{
+                    gender:"Female",
+                    salary:600000
+                },
+                driver:{
+                    gender:"Male",
+                    salary:400000
+                }
+            },
+            links:{
+                social:{
+                    gmail:"hr@abc.com",
+                    facebook:"https://facebook.com"
+                }
+            }
+        };
+
+        const {fullname,company,address,posts} = employers;
+
+        console.log(fullname);//  Thuzar Aung
+        console.log(address);// Yangon
+        console.log(company);// ABC Co.,Ltd
+        console.log(posts.officestaffs.gender,posts["officestaffs"]["salary"]);// Female 600000
+        console.log(posts.driver.gender,posts["driver"]["salary"]);// Male 400000
+
+        // => Rename or Alias(:) 
+        const {gmail:email,facebook:media} = employers.links.social;
+        // console.log(gmail);// Uncaught ReferenceError: gmail is not defined
+        // console.log(facebook);// Uncaught ReferenceError: facebook is not defined
+        console.log(email);// hr@abc.com
+        console.log(media);// https://facebook.com
+
+        // => Default Value
+        const configs = {
+            width:300,
+            color:"Steelblue"
+        };
+
+        const {width=100,color="Black",margin="10px",height=200} = configs;
+        console.log(width);// 300
+        console.log(margin);// 10px
+        console.log(color);// Steelblue
+        console.log(height);// 200
+
+        const {bg:background,p:padding="10px",flex} = {bg:"black"};
+        // console.log(bg);// Uncaught ReferenceError: bg is not defined
+        // console.log(p);// Uncaught ReferenceError: p is not defined
+        console.log(background);// black
+        console.log(padding);// 10px
+        console.log(flex);// undefined
+
+        // => Nested Destructuring 
+        const student = {
+            name:"Yadanar",
+            address:{
+                city:"Bago",
+                country:"Myanmar"
+            }
+        };
+
+        const {address:{city,country}} = student;
+        console.log(city);// Bago
+        console.log(country);// Myanmar
+
+    </script>
+    
+</body>
+</html>

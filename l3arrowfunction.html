@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Arrow Functions</title>
+    </head>
+    <body>
+
+
+        <script type="text/javascript">
+
+            // => Template literals 
+
+            let num1 = 100;
+            let num2 = 200;
+            console.log(`${num1+num2}`);// 300
+            console.log(`${num1 > num2 ? "Yes" : "No"}`);// No
+
+            // => Function 
+            let getfullname = function(){
+                let firstname = "Aung";
+                let lastname = "Tun Tun";
+
+                return `${firstname} ${lastname}`;
+            }
+
+            console.log(getfullname());// Aung Tun Tun
+
+            let firstname = "Ma Ma";
+            let lastname = "Mya";
+
+            // let getnickname = (fstname,lstname)=>fstname+" "+lstname;
+                // getnickname = (fstname,lstname)=>(`${fstname} ${lstname}`);
+                getnickname = (fstname,lstname)=>`${fstname} ${lstname}`;
+
+
+            console.log(getnickname(firstname,lastname));
+
+            // const sayname = (name)=>{
+            //     alert(`${name}`);
+            // }
+
+            // console.log(sayname("Aung Aung"));
+
+            // const saycity = (city)=>alert(`Hello ${city}`);
+            // console.log(saycity("Mandalay"));
+
+            // const sayphonenumber = phone=>alert(`My phone number is ${phone}`);
+            // sayphonenumber('09123456789');
+
+            // const callname = name=>console.log(`Hello ${name}`);
+            // callname("Su Su");
+
+            let getnum = ()=>{
+                let num1 = 200;
+                return num1;
+            }
+
+            console.log(getnum());// 200
+
+            let getnumber = (num1=100,num2=200)=>{
+                let result = num1+num2;
+                return result;
+            }
+
+            console.log(getnumber(10,50)); // 60 
+            console.log(getnumber(10))// 210
+            console.log(getnumber());// 300
+
+        </script>
+        
+
+    </body>
+</html>
+
+<!-- 
+
+    Computer System
+        
+        1. CPU processes 
+        2. Memory allocation
+        3. input/output interrupts
+        4. file structures mass storage devices 
+        5. System security and protection
+        
+            Command interface ( CMI )
+            Graphical Userinterface ( GUI )
+
+            machine code 
+
+            Assembly language 
+
+
+            First generation => plugborads , switches
+            1955 - 65 (1970) Second generation => punched cards / magnetic tapes / batch processesing()
+            1065 - 80 Third generation => multiprogramming  / round robin fashion method() / timesharing / virtual memory / multi-tasking
+
+            1980 Fourth generation => GUI 
+
+            www.teach-sim.com
+ 
+-->

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regular Expression</title>
+</head>
+<body>
+
+
+    <script type="module">
+
+        // eg 1 
+
+            // ^[a-z0-9_-]{3,20}$ // A string 3 to 20 characters long , with lowercase letters,digits , underscores or hyphen(dash) 
+            // ^ $ = start and end of string 
+            // {3,20} = length between 3 to 20 characters 
+            // []     = some characters 
+            // a-z    = lowercase letters 
+            // 0-9    = digits 
+            // _-     = underscores and hyphens (or) dash 
+
+        // exe 1 test() / exec()
+            let str1 = "We will,We will";
+            let regex1 = /we/i;
+            console.log(regex1.test(str1));// true
+            console.log(regex1.exec(str1));// ['We', index: 0, input: 'We will,We will', groups: undefined]
+
+        // exe 2 match() 
+            let str2 = "Hi Yangon";
+            let result2 = str2.match(/Yangon/);
+            console.log(result2);// ['hi', index: 3, input: 'Hi Yangon', groups: undefined]
+            console.log(result2.length);// 1
+            console.log(result2.index);// 3
+            console.log(result2.input);// Hi Yangon
+
+        // exe 3 
+            let str3 = "Hi Nu Nu,hi Su Su";
+            let result3 = str3.match(/hi/g);// g = global , i = ignore case
+            console.log(result3);// ['hi']
+            console.log(result3.length);// 1
+
+            console.log(result3.index);// 3
+            console.log(result3.input);// Hi Yangon
+
+        // exe 4 
+            let str4 = "Hi Nu Nu,hi Su Su".replace(/hi/gi,"Hello");
+            console.log(str4);// Hello Nu Nu,Hello Su Su
+
+        // exe 5 \d = digit
+            let str5 = "+9(509)-123-4567-89";
+            let result5 = str5.match(/\d/g);// \d = digit
+            console.log(result5);// (13) ['9', '5', '0', '9', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+            console.log(result5.join(""));// 9509123456789
+
+        // exe 6 \D = non-digit / replace()
+            let str6 = "+9(509)-123-4567-89";
+            let result6 = str6.match(/\D/g);// \D = non-digit
+            console.log(result6);//  ['+', '(', ')', '-', '-', '-']
+
+            let result7 = str6.replace(/\D/g,1);
+            console.log(result7);// 1915091112314567189
+
+        // exe 8 + 
+            let str8 = "1 plus equal 3";
+            let result8 = str8.match(/\d+/g); // d = digit , + = one or more
+            console.log(result8);// (2) ['1', '3']
+        
+        // exe 9 
+            let str9 = "Is the CSS3";
+            let result9 = str9.match(/CSS\d/g);
+            console.log(result9);// ['CSS3']
+
+        // exe 10 $ = end
+            let str10 = "Welcome to yangon city";
+            let regex10 = /yangon$/;
+            console.log(regex10.test(str10));// false
+
+        // exe 11 
+            let goodinput = "10:45";
+            let badinput = "10:456";
+
+            let regex11 = /^\d\d:\d\d$/;
+
+            console.log(regex11.test(goodinput));// true
+            console.log(regex11.test(goodinput));// false
+
+        // exe 12 ( multi-line with m flag )
+            let str12 = `apple 
+banana
+cherry`;
+
+            console.log(/^apple/.test(str12));// true
+            console.log(/apple$/.test(str12));// false
+
+            console.log(/^cherry/.test(str12));// false
+            console.log(/cherry$/.test(str12));// true
+
+            console.log(/^banana/.test(str12));// false
+            console.log(/banana$/.test(str12));// false
+
+            console.log(/^banana/m.test(str12));// true
+            console.log(/banana$/m.test(str12));// true
+
+// -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        // exe 13 
+            console.warn(/\d/.test("abc123"));// true
+
+            console.log(/[aeiou]/.test("cat"));// true
+            console.log(/[aeiou]/.test("sky"));// false
+
+            console.log(/[0-9]/.test("cat123"));// true
+            console.log(/[^0-9]/.test("123"));// false          * noted
+            console.log(/[^0-9]/.test("abc"));// true           * noted
+            console.log(/[^0-9]/.test("cat123"));// true
+            console.log(/[^0-9]/.test("123cat"));// true
+
+        // exe 14 
+            console.warn(/a{3}/.test("aa"));// false
+            console.log(/a{3}/.test("aaa"));// true
+            console.log(/a{3}/.test("aaaa"));// true 
+
+            console.log(/a{3}/.test("abaaa"));// true
+            console.log(/a{3}/.test("abaaba"));// false
+
+        // exe 14 
+            console.warn(/a{2,}/.test("a"));// false
+            console.log(/a{2,}/.test("aa"));// true
+            console.log(/a{2,}/.test("aaaa"));// true
+
+        // exe 15
+            console.warn(/a{2,4}/.test("a"));// false
+            console.log(/a{2,4}/.test("aa"));// true
+            console.log(/a{2,4}/.test("aaa"));// true
+            console.log(/a{2,4}/.test("aaaa"));// true
+            console.log(/a{2,4}/.test("caaaandy"));// true
+
+        // exe 16 
+            console.warn(/^[0-9]{3}/.test("123"));// true
+            console.log(/^[0-9]{3}/.test("12"));// false 
+            console.log(/^[0-9]{3}/.test("1234"));// true 
+            console.log(/^[0-9]{3}/.test("1234abc"));// true
+            console.log(/^[0-9]{3}/.test("abc1234"));// false
+
+// -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        // exe 17 
+            let regex17 = /abc/;
+            console.warn(regex17.test("ghiabcxyz"));// true 
+
+            console.log(regex17.test("ghicxyz"));// false 
+            console.log(regex17.test("aghibcxyz"));// false 
+
+        // exe 18 (multi groups) 
+            let regex18 = /(Hello) (Yangon)/;
+            let result18 = "Hello Yangon".match(regex18);
+            console.log(result18);// (3) ['Hello Yangon', 'Hello', 'Yangon', index: 0, input: 'Hello Yangon', groups: undefined]
+            console.log(result18[0]);// Hello Yangon
+            console.log(result18[1]);// Hello 
+            console.log(result18[2]);// Yangon
+
+        // exe 19 
+            let regex19 = /(cat|dog)/;
+            console.log(regex19.test("I have a cat"));// true
+            console.log(regex19.test("I have a dog"));// true
+            console.log(regex19.test("I have a tiger"));// false
+
+            console.warn(/\./.test("file.text"));// true                *****
+
+        // exe 20 
+            let regex20 = /(Mr|Mrs|Ms)\.?\s[A-Z][a-z]+/;
+            
+            console.log(regex20.test("Mr. Aung Aung"));// true
+            console.log(regex20.test("Mrs Ni Ni"));// true
+            console.log(regex20.test("Ms July"));// true
+            console.log(regex20.test("Dr Kyaw Kyaw"));// false
+        
+        // exe 21 ( Nested Group )
+            let regex21 = /((hi)+)/;
+
+            console.warn(regex21.test('hi'));// true
+            console.log(regex21.test('hihi'));// true
+            console.log(regex21.test("he"));// false
+
+// -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        // exe 22 ( Boundaries )
+        let str22 = "I like to run every morning, but rushrunning is harder in summer.";
+        let regex22 = /\brun/gi;
+        console.log(str22.match(regex22));// ['run'] // match words starting with "run"
+
+        // exe 23 
+        let str23 = "I am running, jumping , and singing loudly";
+        let regex23 = /ing\b/gi;
+        console.log(str23.match(regex23));// (3) ['ing', 'ing', 'ing'];
+
+        // exe 24 
+        const str24 = "Look at that cat and scatter then.";
+        const regex24 = /\bcat\b/gi;
+        console.log(str24.match(regex24));// ['cat']
+
+        // exe 25
+        const str25 = "cat scatter category concatenate.";
+        const regex25 = /\Bcat/g;
+        console.log(str25.match(regex25));// ['cat','cat'] // scatter concatenate
+
+        // exe 26
+        const str26 = "word sword keyword.";
+        const regex26 = /\Bword/g;
+        console.log(str26.match(regex26));// (2) ['word', 'word']
+
+        // exe 27
+        const str27 = "cat category concatenate.";
+        const regex27 = /cat\B/g;// (2) ['cat', 'cat']['at'] // category and catalog , "now inc cat.because it's at the end of the word
+        console.log(str27.match(regex27));// regex25
+
+// -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+        // => exe 28 Extract email address 
+
+        const str28 = "Contact us at support@gmail.com or sales@outlook.org";
+        const regex28 = /[a-zA-Z0-9_]+@[a-zA-Z0-9_]+\.[a-zA-Z0-9_]+/g;
+        
+        const emails = str28.match(regex28);
+        console.log("Email : ",emails);// (2) ['support@gmail.com', 'sales@outlook.org']
+
+        // => exe 29 validate phone number format 
+
+        const str29 = ["098-765-4321","091234567","555-abc-1234"];
+        const regex29 = /^\d{3}-\d{3}-\d{4}$/;
+
+        str29.forEach(phone =>{
+
+            if(regex29.test(phone)){
+                console.log(`${phone} is valid.`);
+            }else{
+                console.log(`${phone} is invalid.`);
+            }
+
+        });
+
+        // => exe 30 validate phone number format 
+
+        const regex30 = /^[A-Za-z0-9@#$]{8,}$/;
+        const password = "abc12345ABC";
+
+        const check = regex30.test(password);
+
+        console.log(check ? "Valid Password Format!" : "Invalid Password Format!");
+
+// -------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    </script>
+    
+</body>
+</html>
+
+
+<!--
+
+    => Flags 
+        g                               // global 
+        i                               // case-insensitive 
+        m                               // multi-line 
+    
+    => Character Classes 
+
+        [abc]                           // a or b or c 
+        [^abc]                          // NOT a or b or c     
+        [a-z]                           // lowercase letters 
+        [A-Z]                           // uppercase letters
+        [0-9]                           // digit 
+        .                               // any character        *****       \. mean dot         \\ mean backslash
+        ?                               // optional
+        \d                              // digit 0-9
+        \D                              // non-digit 
+        \w                              // word char (a-z,A-z,0-9,_)
+        \W                              // no-word char 
+        \s                              // whitespaces (space,tab,newline) 
+        \S                              // non-whitespace
+
+    => Quantifiers 
+
+        a*                              // 0 or more 
+        a+                              // 1 or more 
+        a?                              // 0 or 1
+        a{3}                            // exactly 3 
+        a{2,}                           // 2 or more
+        a{2,5}                          // between 2 and 5  
+
+    => Group 
+        (ab)                            // group 
+        a|b                             // a or b 
+
+    => Boundaires 
+        \b                              // word boundary
+        \B                              // non-word boundary
+
+-->
+
+

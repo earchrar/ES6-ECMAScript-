@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symbol</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Symbol() = Symbol() are always unique 
+        // Symbol() => key 
+            // Object.getOwnPropertySymbols() Method 
+            // [Symbol iterator]() or entries()
+        // Object function 
+            // Object.keys() Method 
+            // Object.getPropertyNames() Method 
+
+
+        const studentinfo = {};
+        studentinfo.name = "Yamone";
+        studentinfo.age = 35;
+        studentinfo["hobby"] = "Reading";
+        studentinfo["hobby"] = "Swimming";
+        console.log(studentinfo);// {name: 'Yamone', age: 35, hobby: 'Swimming'}
+
+        const feature1 = "feature1";
+        const feature2 = "feature1";
+
+        const car = {
+            brand:"Toyota",
+            madeby:"Japan",
+            model:"Toyota Crown 2018",
+            [feature1]:"crusie control",
+            [feature2]:"air-conditioner",
+            state:"off",
+            speed:100,
+            turone:function(){
+                this.state = "on"
+            },
+            turnoff(){
+                this.state = "off"
+            },
+            accelerate(){
+                if(this.state == "on"){
+                    this.speed += 10;
+                }
+            }
+        }
+
+        console.log(car);// {brand: 'Toyota', madeby: 'Japan', model: 'Toyota Crown 2018', feature1: 'air-conditioner', state: 'off', …} only one feature , one feature is missing 
+
+        car.accelerate();
+        console.log(car);// {brand: 'Toyota', madeby: 'Japan', model: 'Toyota Crown 2018', feature1: 'air-conditioner', state: 'on', …}
+
+        // => Symbol 
+
+        const symbol1 = Symbol();
+        const symbol2 = Symbol();
+        console.log(symbol1 == symbol1);// true 
+        console.log(symbol1 == symbol2);// false (Symbol are always unique)
+
+        const symbol3 = Symbol("Hello");
+        const symbol4 = Symbol("Hello");
+        console.log(symbol3 == symbol3);// true 
+        console.log(symbol3 == symbol4);// false (Symbol are always unique)
+
+        const mysymbol = Symbol();
+        const yoursymbol = Symbol("This is your symbol");
+        console.log(mysymbol);// Symbol()
+        console.log(typeof mysymbol);// symbol
+        console.log(yoursymbol);// Symbol(This is your symbol)
+        console.log(yoursymbol.toString());// Symbol(This is your symbol)
+
+        const ONSTATE = Symbol("on");
+        const OFFSTATE = Symbol("off");
+
+        const action1 = Symbol("feature1");
+        const action2 = Symbol("feature1");
+
+        const vehicle = {
+            brand:"Toyota",
+            madeby:"Japan",
+            model:"Toyota Crown 2018",
+            [action1]:"crusie control",
+            [action2]:"air-conditioner",
+            state:ONSTATE,
+            speed:100,
+            turone:function(){
+                this.state = ONSTATE
+            },
+            turnoff(){
+                this.state = OFFSTATE
+            },
+            accelerate(){
+                if(this.state == ONSTATE){
+                    this.speed += 10;
+                }
+            }
+        }
+
+        console.log(vehicle);// {brand: 'Toyota', madeby: 'Japan', model: 'Toyota Crown 2018', state: 'off', speed: 100, …}accelerate: ƒ accelerate()brand: "Toyota"madeby: "Japan"model: "Toyota Crown 2018"speed: 100state: "off"turnoff: ƒ turnoff()turone: ƒ ()Symbol(feature1): "crusie control"Symbol(feature1): "air-conditioner"[[Prototype]]: Object
+        console.log(vehicle.speed);// 100
+
+        vehicle.accelerate();
+        console.log(vehicle);// {brand: 'Toyota', madeby: 'Japan', model: 'Toyota Crown 2018', state: 'on', speed: 110, …} 
+        console.log(vehicle.speed);// 110
+
+        for(const key in vehicle){
+            console.log(key);// Note:: (Symbol keys are ignored) 
+        }
+
+        console.log(vehicle.brand);// Toyota
+        // console.log(vehicle[madeby]);// Uncaught ReferenceError: madeby is not defined
+        console.log(vehicle.action1);// undefined
+        console.log(vehicle[action1]);// crusie control
+
+        // => Object Function
+        console.log(Object.keys(vehicle));// (8) ['brand', 'madeby', 'model', 'state', 'speed', 'turone', 'turnoff', 'accelerate'] // Note:: (Symbol keys are ignored)
+        console.log(Object.getOwnPropertyNames(vehicle));// // (8) ['brand', 'madeby', 'model', 'state', 'speed', 'turone', 'turnoff', 'accelerate'] // Note:: (Symbol keys are ignored)
+        console.log(Object.getOwnPropertySymbols(vehicle));// (2) [Symbol(feature1), Symbol(feature1)]
+
+        // => Symbol.iterator ()
+        console.log(Symbol.iterator);// (2) [Symbol(feature1), Symbol(feature1)]
+        console.log(typeof Symbol.iterator);// symbol
+
+        const colors = ["red","green","blue"];
+
+        for(const value of colors){
+            console.log(value);
+        }
+
+        console.log(colors.entries());// Array Iterator {}
+        console.log(colors[Symbol.iterator]());// Array Iterator {}
+
+        const colorentries = colors.entries();
+        // console.log(colorentries);// Array Iterator {}
+        // console.log(colorentries.next());// {value: Array(2), done: false}
+        // console.log(colorentries.next().value);// (2) [0, 'red']
+        console.log(colorentries.next().value[1]);// red
+        console.log(colorentries.next().value[1]);// green 
+        console.log(colorentries.next().value[1]);// blue
+
+        const coloriterators = colors[Symbol.iterator]();
+
+        // console.log(coloriterators.next());// {value: 'red', done: false}
+        // console.log(coloriterators.next());// {value: 'green', done: false}
+        // console.log(coloriterators.next());// {value: 'blue', done: false}
+        // console.log(coloriterators.next());// {value: undefined, done: true}
+
+        // console.log(coloriterators);// Array Iterator {}
+        // console.log(coloriterators.next());// {value: 'red', done: false}
+        // console.log(coloriterators.next().value);// red 
+        // console.log(coloriterators.next().value);// green 
+        // console.log(coloriterators.next().value);// blue
+
+        let colorresults = coloriterators.next();
+        // console.log(colorresults);
+
+        while(!colorresults.done){
+            console.log(colorresults.value);
+            colorresults = coloriterators.next();// don't forget to stop 
+        }
+
+        const names = new Set();
+        names.add("aung aung");
+        names.add("kyaw kyaw");
+        names.add("yu yu").add("nu nu").add("hal hal");
+        console.log(names);// Set(5) {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hal hal'}
+        console.log(names.size);// 5
+        console.log(names[0]);// undefined
+
+        names.forEach(name=>{
+            console.log(name);
+        });
+
+        // console.log(names[Symbol.iterator]());// SetIterator {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hal hal'}
+        // console.log(names[Symbol.iterator]().next());// {value: 'aung aung', done: false}
+        // console.log(names[Symbol.iterator]().next());// {value: 'aung aung', done: false}
+        // console.log(names[Symbol.iterator]().next().value);// aung aung
+        // console.log(names[Symbol.iterator]().next().value);// aung aung
+
+        const getnames = names[Symbol.iterator]();
+        // console.log(getnames);// SetIterator {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hal hal'}
+        // console.log(getnames.next());// {value: 'aung aung', done: false}
+        // console.log(getnames.next());// {value: 'kyaw kyaw', done: false}
+        console.log(getnames.next().value);// aung aung 
+        console.log(getnames.next().value);// kyaw kyaw 
+        console.log(getnames.next().value);// yu yu 
+        console.log(getnames.next().value);// nu nu 
+        console.log(getnames.next().value);// hal hal 
+        console.log(getnames.next().value);// undefined
+
+        
+
+
+        
+    </script>
+    
+</body>
+</html>

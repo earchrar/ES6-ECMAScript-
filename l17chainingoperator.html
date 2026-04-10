@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option Chaining Operator</title>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        // Option Chaining Operator ( ?. ) // Avoiding runtime errors 
+
+        // Syntax 
+        // object?.properties 
+        // object?.properties 
+        // object?.method()
+
+        // = Accessing Object Properties 
+
+        let students = {
+            name:"Aye Aye",
+            address:{
+                city:"Yangon",
+                country:"Myanmar"
+            }
+        };
+
+        console.log(students.name ? students.name : "no data");// Aye Aye 
+        console.log(students?.name);// Aye Aye 
+
+        // console.log(students.contact.phone ? students.contact.phone : "no data");// Uncaught TypeError: Cannot read properties of undefined (reading 'phone')
+        console.log(students?.contact?.phone);// undefined
+
+        console.log(students?.address?.city);// Yangon 
+
+        // = Accessing Array Properties 
+
+        let staffs = [
+            {name:"Bo Bo"},
+            null,
+            {name:"Mi Ni"},
+            undefined
+        ];
+
+        console.log(staffs[0]?.name);// Bo Bo
+        console.log(staffs[1]?.name);// undefined
+        console.log(staffs[2]?.name);// Mi Ni 
+        console.log(staffs[3]?.name);// undefined 
+        console.log(staffs[10]?.name);// undefined
+
+        // => Calling Method 
+
+        let employees = {
+            sayhi(){
+                return "Hello Boss!!";
+            }
+        };
+
+        console.log(employees?.sayhi());// Hello Boss!!
+        // console.log(employees.saygoodbye());// Uncaught TypeError: employees.saygoodbye is not a function
+        console.log(employees?.saygoodbye?.());// undefined 
+
+        // => Access Dynamic Properties 
+        
+        let users = {
+            settings:{
+                theme:"dark mode"
+            }
+        };
+
+        let key = "theme";
+
+        console.log(users?.settings?.theme);// dark mode 
+        console.log(users?.settings?.[key]);// dark mode 
+        console.log(users?.config?.[key]);// undefined
+
+        // => OCO (?.) with Coalescing Operator (??) 
+
+        let worker = {
+            nrc:"10/MaLaNa(N)1234",
+            passport:null 
+        };
+
+        let getnrc = worker.nrc ?? "No NRC";
+        console.log(getnrc);// 10/MaLaNa(N)1234
+
+        let getpassport = worker.passport ?? "No Passport";
+        console.log(getpassport)// No Passport
+
+        // let getpassporttype = worker.passport.type ?? "PV";
+        let getpassporttype = worker?.passport?.type ?? "PV";
+        console.log(getpassporttype);// PV
+
+
+    </script>
+    
+</body>
+</html>
